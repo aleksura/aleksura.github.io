@@ -52,3 +52,13 @@ test('reduced motion and mobile styles have safe explicit fallback',async()=>{
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(css,/animation:none!important/);
 });
+test('Classic 9.3.6 styling showcase explains scoped .alskin preview without linking packages',()=>{
+ const html=featureDetails();
+ assert.match(html,/CLASSIC 9\.3\.6/);
+ assert.match(html,/48 фирменных векторных ролей/);
+ assert.match(html,/\.alskin/);
+ assert.match(html,/Android может ограничивать доступ к папкам/);
+ assert.match(html,/пакеты здесь не публикуются/);
+ assert.doesNotMatch(html,/href="[^"]*\.alskin/);
+ assert.match(connectionShowcase(),/без нового QR/);
+});

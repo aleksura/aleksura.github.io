@@ -20,15 +20,15 @@ export function connectionShowcase(){return `
 <div class="wrap cinema-section-head" data-reveal><p class="eyebrow">03 / СВЯЗЬ БЕЗ ОБЛАКА</p><h2>Ближе друг к другу.<br><em>Больше музыки.</em></h2><p>Два режима ALEKSURA Link. Обмен медиатекой и совместное прослушивание устроены по-разному.</p></div>
 <div class="wrap showcase-link-grid">
 <article class="feature-link-card party-card" id="party" data-reveal>
-<div class="showcase-card-header"><div class="showcase-mark rhythm-mark">${orbit(true)}</div><div><span class="feature-overline">НОВОЕ В CLASSIC 9.3.5</span><h3>ALEKSURA Link Party</h3></div><span class="feature-pip">Android ↔ Android</span></div>
-<h4>Одна композиция.<br>Два телефона.</h4><p>Создайте музыкальную сессию в общей сети Wi-Fi или через точку доступа. Один телефон ведёт, второй присоединяется по QR и подтверждает код. Без облака.</p>
+<div class="showcase-card-header"><div class="showcase-mark rhythm-mark">${orbit(true)}</div><div><span class="feature-overline">ОБНОВЛЕНО В CLASSIC 9.3.6</span><h3>ALEKSURA Link Party</h3></div><span class="feature-pip">Android ↔ Android</span></div>
+<h4>Ваши композиции.<br>Два телефона.</h4><p>Создайте музыкальную сессию в общей сети Wi-Fi или через точку доступа. Один телефон ведёт, второй присоединяется по QR и подтверждает код. В 9.3.6 композиции можно менять в этой сессии без нового QR. Без облака.</p>
 <div class="party-demo" aria-label="Иллюстрация совместного прослушивания" data-party-stage="listen">
 <div class="party-phones">${phone("Ведущий")}${phone("Участник",true)}<div class="party-connection">${orbit(true)}<span></span></div></div>
 <div class="party-demo-label"><span class="demo-pill">ДЕМО · БЕЗ ПОДКЛЮЧЕНИЯ</span><span data-party-caption aria-live="polite">Иллюстрация совместного звучания</span></div>
 </div>
 <div class="party-steps" aria-label="Этапы демонстрации Party"><button type="button" aria-pressed="false" data-party-step="invite">01 <span>QR</span></button><button type="button" aria-pressed="false" data-party-step="approve">02 <span>Согласие</span></button><button type="button" aria-pressed="true" data-party-step="listen">03 <span>Музыка</span></button></div>
-<ul class="showcase-bullets"><li>Выбор локального трека, старт, пауза и перемотка у ведущего.</li><li>Общая и локальная громкость, отключение звука и ручная настройка задержки.</li><li>Удалённая громкость только с разрешения участника; временная подготовка трека.</li></ul>
-<p class="showcase-note">Первый выпуск рассчитан на два Android-устройства. Работа на двух физических телефонах ещё требует проверки. Party для Windows — не в этом выпуске.</p>
+<ul class="showcase-bullets"><li>Выбор и автоматическая смена локальных треков без повторного QR; старт, пауза и перемотка у ведущего.</li><li>Общая и локальная громкость, отключение звука и ручная настройка задержки.</li><li>Удалённая громкость только с разрешения участника; временная подготовка трека.</li></ul>
+<p class="showcase-note">Режим рассчитан на два Android-устройства. Синхронность на двух физических телефонах ещё требует проверки. Party для Windows — не в этом выпуске.</p>
 </article>
 <article class="feature-link-card media-link-card" data-reveal><div class="showcase-card-header"><div class="showcase-mark orbit-mark">${orbit()}</div><div><span class="feature-overline">МЕДИА В ЛОКАЛЬНОЙ СЕТИ</span><h3>ALEKSURA Link</h3></div><span class="feature-pip">Android ↔ Windows</span></div>
 <h4>Ваша медиатека.<br>На другом экране.</h4><p>Открывайте доступ к выбранным аудио, фото и видео в обе стороны. Сопряжение с подтверждением; просмотр и прослушивание без предварительного полного копирования.</p>
@@ -38,7 +38,7 @@ export function connectionShowcase(){return `
 </div>
 <div class="link-kind-list"><span>${svg("wave")} Аудио</span><span>${svg("gallery")} Фото</span><span>${svg("video")} Видео</span></div>
 <ul class="showcase-bullets"><li>Выбирайте, чем делиться, а не открывать всё устройство.</li><li>Избранное и сохранённые вручную тексты — отдельный обмен.</li><li>Отзыв доступа и ограниченное время подключения.</li></ul>
-<p class="showcase-note">Для двусторонней медиатеки нужны совместимые Classic и Windows Update 20. Фактическая работа зависит от сети, разрешений и устройства.</p>
+<p class="showcase-note">В Classic 9.3.6 обновлены карточки и векторные анимации QR. Для двусторонней медиатеки нужна совместимая версия Windows Update 20. Фактическая работа зависит от сети, разрешений и устройства.</p>
 </article>
 </div></section>`;}
 export function featureDetails(){return `
@@ -46,12 +46,20 @@ export function featureDetails(){return `
 <div class="wrap feature-detail-grid">
 ${card("keys","MIDI Studio","Дорожки, тембры и микшер. В Classic есть 62 готовых набора инструментов; он также позволяет выбрать MIDI-движок обычного плеера и сравнить его звучание.","Classic","Windows")}
 ${card("wave","127 визуализаторов","Графика под музыку: 2D, 3D, ретро и другие режимы, 30 пресетов эквалайзера. Расширенный каталог реализован в Classic и перенесён в экспериментальную JA.","Classic","JA 1.0.16")}
-${card("mic","Голос и караоке","Запись вокала, тексты, суфлёр, работа с проектами. В Classic — компактный выбор песни с отдельным предпрослушиванием.","Classic","Windows")}
+${card("mic","Голос и караоке","Запись вокала, тексты, суфлёр, работа с проектами. В Classic 9.3.6 — увеличенный список выбора песни с обложками, поиском и отдельным предпрослушиванием.","Classic","Windows")}
 ${card("video","Видео и фото","Многослойные видеопроекты, переходы, текст и экспорт; фотообработка и коллажи. Возможности редакций отличаются.","Classic","Windows")}
 ${card("gallery","Медиатека без хаоса","Избранное и подборки, точные дубликаты фото и видео с просмотром перед удалением. Никакого автоматического удаления всей группы копий.","Classic","JA","Windows")}
 ${card("stats","История вашего звука","Отчёт прослушивания, выбор периода, подробности по дням и экспорт музыкального отчёта PNG в Classic.","Classic","Windows")}
-${card("theme","Интерфейс под настроение","Сезонные обои, светлая и тёмная тема. Windows Update 20: оформление PRO и Expressive, новый дизайн обновлятора.","Classic","Windows U20")}
+${card("theme","Интерфейс под настроение","Сезонные обои, светлая и тёмная тема. Classic 9.3.6: новый Signature и пользовательские пакеты .alskin. Windows Update 20: PRO, Expressive и новый дизайн обновлятора.","Classic","Windows U20")}
 ${card("download","Медиа под контролем","В Classic 9.3.5 — обновление списка жестом, компактная панель статуса, отдельная вкладка Download со списком доступных файлов.","Classic")}
+</div>
+<div class="wrap skin-showcase" data-reveal>
+ <div class="skin-intro"><span class="feature-overline">CLASSIC 9.3.6 · ОФОРМЛЕНИЕ</span><h3>Ваш стиль.<br>Ваши значки.</h3><p>Signature — 48 фирменных векторных ролей, новые формы и анимации. Формат .alskin позволяет устанавливать собственные декларативные темы без пересборки APK.</p><p class="skin-caveat">Пакеты отображаются с мини-обложкой, описанием и предпросмотром палитр. Применение только по выбору пользователя. Android может ограничивать доступ к папкам: приложение ищет разрешённые пакеты, при необходимости предоставляется доступ к отдельной папке.</p></div>
+ <div class="skin-demo" aria-label="Иллюстрация светлой и тёмной палитры пакета темы">
+  <div class="skin-palette skin-dark"><span>ТЁМНАЯ</span><div class="skin-preview-icons">${orbit(true)}${orbit()}${svg("wave")}${svg("keys")}</div><div class="skin-swatches"><i></i><i></i><i></i></div><small>Signature · векторные роли</small></div>
+  <div class="skin-palette skin-light"><span>СВЕТЛАЯ</span><div class="skin-preview-icons">${orbit(true)}${orbit()}${svg("wave")}${svg("keys")}</div><div class="skin-swatches"><i></i><i></i><i></i></div><small>.alskin · предпросмотр</small></div>
+  <span class="skin-demo-caption">Иллюстрация оформления · пакеты здесь не публикуются</span>
+ </div>
 </div>
 <div class="wrap edition-compare" data-reveal><div class="edition-intro"><span class="feature-overline">ТРИ РЕДАКЦИИ</span><h3>Выберите свой ALEKSURA</h3><p>Оригинальный Android, самостоятельный Java-эксперимент и настольное приложение. Сравнивайте функции, а не только номер версии.</p></div><div class="edition-compare-grid">
 <article><span class="edition-symbol">C</span><div><h4>Classic</h4><span>Android · основная редакция</span></div><p>Основной каталог мультимедиа, студий, Link и Party.</p></article>

@@ -1,7 +1,7 @@
 {
   "ownerRepo": "aleksura/aleksura.github.io",
   "primaryUrl": "",
-  "mirrorUrl": "",
+  "mirrorUrl": "https://aleksura.github.io/",
   "releases": [
     {
       "id": "android-classic-9-3-3",

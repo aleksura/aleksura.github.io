@@ -1,4 +1,6 @@
 import {esc,verifyRepo,validateSite} from "../../shared/schema.mjs";
+import {dashboard,editor,preview,loginPanel} from "../../shared/admin-ui.mjs";
+import {verifyDrivePublicAssets,driveReady} from "../../shared/drive-verify.mjs";
 
 const STATE="__Host-aleks_oauth",SESSION="__Host-aleks_session";
 const TTL=15*60,STATE_TTL=5*60;
@@ -19,13 +21,13 @@ const fixedPath="data/site.json";
 function cfg(env){
  const origin=env.PRIMARY_ORIGIN||"";try{const u=new URL(origin);if(u.protocol!=="https:"||u.origin!==origin||u.port||u.username||u.password||u.pathname!=="/"||u.search||u.hash)return null;}catch{return null;}
  if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||env.SESSION_SECRET.length<43||!env.REPO_WRITE_TOKEN||!/^[1-9][0-9]{0,18}$/.test(env.ALLOWED_GITHUB_ID||"")||!verifyRepo(env.SITE_REPO)||!env.SITE_REPO)return null;
- return {origin,id:env.GITHUB_CLIENT_ID,oauthSecret:env.GITHUB_CLIENT_SECRET,secret:env.SESSION_SECRET,owner:env.ALLOWED_GITHUB_ID,repo:env.SITE_REPO,token:env.REPO_WRITE_TOKEN};
+ return {origin,id:env.GITHUB_CLIENT_ID,oauthSecret:env.GITHUB_CLIENT_SECRET,secret:env.SESSION_SECRET,owner:env.ALLOWED_GITHUB_ID,repo:env.SITE_REPO,token:env.REPO_WRITE_TOKEN,driveConfigured:driveReady(env)};
 }
 function headers(extra={}){return new Headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Security-Policy":"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'","Strict-Transport-Security":"max-age=31536000",...extra});}
-function html(status,title,content,cookies=[]){const h=headers();cookies.forEach(c=>h.append("Set-Cookie",c));return new Response(`<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ALEKSURA</title><link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/logo.png"></head><body><header class="top"><div class="wrap top-inner"><a class="brand" href="/"><img src="/assets/logo.png" alt="">ALEKSURA</a><a href="/">На сайт</a></div></header><main class="wrap admin"><p class="eyebrow">Панель владельца</p><h1>${esc(title)}</h1><div class="admin-box">${content}</div></main></body></html>`,{status,headers:h});}
+function html(status,title,content,cookies=[]){const h=headers();cookies.forEach(c=>h.append("Set-Cookie",c));return new Response(`<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ALEKSURA</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/admin.css"><link rel="icon" href="/assets/logo.png"></head><body><header class="top"><div class="wrap top-inner"><a class="brand owner-brand" href="/"><img class="owner-logo-dark" src="/assets/logo.png" alt=""><img class="owner-logo-light" src="/assets/logo-light.png" alt="">ALEKSURA</a><a href="/">На сайт</a></div></header><main class="wrap owner-main admin"><p class="eyebrow">ALEKSURA / УПРАВЛЕНИЕ</p><h1 class="owner-page-title">${esc(title)}</h1><div class="admin-box owner-shell">${content}</div></main></body></html>`,{status,headers:h});}
 function redirect(location,cookies=[]){const h=headers({"Location":location});cookies.forEach(c=>h.append("Set-Cookie",c));return new Response(null,{status:303,headers:h});}
 function denied(status,msg){return html(status,"Доступ ограничен",`<p>${esc(msg)}</p><p><a href="/admin/">Вернуться</a></p>`);}
-function login(){return html(401,"Управление ALEKSURA",`<p>Авторизация через GitHub. Доступ разрешён только владельцу, указанному в настройках сервера.</p><p><a class="button" href="/admin/login">Войти через GitHub</a></p><p>Здесь нет формы пароля, секретов в браузере или самостоятельной регистрации.</p>`);}
+function login(){return html(401,"Управление ALEKSURA",loginPanel());}
 const githubHeaders=token=>({"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"ALEKSURA-Site-Admin"});
 async function githubJson(url,{method="GET",token,body}={}){
  const response=await fetch(url,{method,headers:{...githubHeaders(token),...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,redirect:"error"});
@@ -34,26 +36,24 @@ async function githubJson(url,{method="GET",token,body}={}){
 }
 const repoApi=c=>`https://api.github.com/repos/${c.repo}/contents/${fixedPath}`;
 async function readConfig(c){const f=await githubJson(repoApi(c)+"?ref=main",{token:c.token});if(!/^[0-9a-f]{40}$/.test(f.sha)||f.encoding!=="base64"||typeof f.content!=="string"||f.size>100000)throw Error("Invalid repository file");const bytes=Uint8Array.from(atob(f.content.replace(/\s/g,"")),v=>v.charCodeAt(0));return {sha:f.sha,value:validateSite(JSON.parse(decoder.decode(bytes)),{repo:c.repo})};}
-/** A public link becomes active only when GitHub itself reports exact
- * uploaded asset name, byte count, URL and SHA-256 of a published release.
- * Bounded tag calls keep the free edge invocation within subrequest limits. */
-async function verifyPublicAssets(c,site){
- const active=site.releases.filter(r=>r.url);
- if(!active.length)return;
- const tags=new Map();
- for(const r of active){const tag=new URL(r.url).pathname.split("/")[5];if(!tags.has(tag))tags.set(tag,[]);tags.get(tag).push(r);}
- if(tags.size>20)throw Error("Too many release tags to verify");
- const repo=await githubJson(`https://api.github.com/repos/${c.repo}`,{token:c.token});if(repo.private!==false)throw Error("Expected public repository");
- for(const [tag,records] of tags){
-   const release=await githubJson(`https://api.github.com/repos/${c.repo}/releases/tags/${encodeURIComponent(tag)}`,{token:c.token});
-   if(release.draft!==false||!Array.isArray(release.assets))throw Error("Release is not published");
-   for(const r of records){
-     const found=release.assets.filter(a=>a.name===r.filename&&a.state==="uploaded"&&a.size===r.bytes&&a.digest==="sha256:"+r.sha256&&a.browser_download_url===r.url);
-     if(found.length!==1)throw Error("Release bytes or digest mismatch");
-   }
- }
+function adminPage(c,s,config){return html(200,"Управление релизами",dashboard(c,s,config));}
+const NEW_RECORD={id:"",platform:"android",edition:"Classic",version:"",build:"",filename:"",bytes:0,sha256:"",url:"",notes:[]};
+const digest=async(text)=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(text))),x=>x.toString(16).padStart(2,"0")).join("");
+function recordFromForm(f){
+ const bytes=f.get("bytes")||"",build=f.get("build")||"";
+ if(!/^[0-9]{1,10}$/.test(bytes)||!/^\d{1,15}$/.test(build)||!Number.isSafeInteger(Number(build)))throw Error("Номер сборки и размер должны быть целыми числами.");
+ return {id:f.get("id")||"",platform:f.get("platform")||"",edition:(f.get("edition")||"").trim(),version:(f.get("version")||"").trim(),build,filename:(f.get("filename")||"").trim(),bytes:Number(bytes),sha256:(f.get("sha256")||"").trim().toLowerCase(),url:(f.get("url")||"").trim(),notes:(f.get("notes")||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean)};
 }
-function adminPage(c,s,config,message=""){return html(200,"Управление релизами",`<p>Вход подтверждён для владельца GitHub. Сессия действует 15 минут. Сохраняются только разрешённые поля каталога и адресов.</p>${message?`<p class="status">${esc(message)}</p>`:""}<p><a class="button secondary" href="https://github.com/${esc(c.repo)}/releases/new">Создать релиз / загрузить APK или EXE</a></p><p>Сначала загрузите проверенный файл в GitHub Release, затем укажите точный адрес файла, размер и SHA-256 в каталоге. Пустой URL означает «не опубликовано».</p><form method="post" action="/admin/save"><label for="catalog">Каталог релизов и адреса (JSON)</label><textarea id="catalog" name="catalog" required maxlength="100000" spellcheck="false">${esc(JSON.stringify(config.value,null,2))}</textarea><input type="hidden" name="csrf" value="${esc(s.csrf)}"><input type="hidden" name="sha" value="${esc(config.sha)}"><button class="button" type="submit">Сохранить и запустить публикацию</button></form><p>Записывается только data/site.json в ветке main. GitHub Pages и Cloudflare Pages обновятся после успешных сборок. При изменении файла другим редактором запись отклоняется.</p><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="${esc(s.csrf)}"><button class="button secondary" type="submit">Выйти</button></form>`);}
+function diffCatalog(old,next){
+ const previous=new Map(old.releases.map(r=>[r.id,r])),after=new Map(next.releases.map(r=>[r.id,r]));
+ const add=next.releases.filter(r=>!previous.has(r.id)),remove=old.releases.filter(r=>!after.has(r.id)),changed=next.releases.filter(r=>previous.has(r.id)&&JSON.stringify(r)!==JSON.stringify(previous.get(r.id)));
+ const keys={platform:"Платформа",edition:"Редакция",version:"Версия",build:"Сборка",filename:"Имя файла",bytes:"Размер, байт",sha256:"SHA-256",url:"URL",notes:"Что нового"};
+ const stringify=x=>Array.isArray(x)?x.join(" · "):String(x||"—");
+ const labels=[...add.map(r=>"Добавление: "+r.edition+" "+r.version),...remove.map(r=>"Удаление: "+r.edition+" "+r.version)];
+ for(const r of changed){const was=previous.get(r.id);for(const k of Object.keys(keys))if(JSON.stringify(was[k])!==JSON.stringify(r[k]))labels.push(r.edition+" "+r.version+" / "+keys[k]+": "+stringify(was[k])+" → "+stringify(r[k]));}
+ const addresses=old.mirrorUrl!==next.mirrorUrl;if(addresses)labels.push("Зеркало: "+old.mirrorUrl+" → "+next.mirrorUrl);
+ return {added:add.length,removed:remove.length,changed:changed.length,addresses,labels,active:next.releases.filter(r=>r.url).length};
+}
 async function form(request,max=180000){
  const type=request.headers.get("Content-Type")||"";if(!type.toLowerCase().startsWith("application/x-www-form-urlencoded"))throw Error("Wrong content type");
  const len=request.headers.get("Content-Length");if(len&&(!/^\d+$/.test(len)||Number(len)>max))throw Error("Too large");
@@ -85,17 +85,55 @@ export async function onRequest({request,env}){
  const session=await verify(c.secret,getCookie(request,SESSION),"session",now);
  if(!sessionValid(session,c))return login();
  if(request.method==="GET"&&p==="/admin"){try{return adminPage(c,session,await readConfig(c));}catch{return denied(503,"Не удалось открыть каталог репозитория. Проверьте ограниченный серверный токен и настройки.");}}
- if(request.method!=="POST"||!["/admin/save","/admin/logout"].includes(p))return denied(405,"Метод или адрес не поддерживается.");
+ if(request.method==="GET"&&p==="/admin/edit"){
+   try{
+     const config=await readConfig(c),ids=u.searchParams.getAll("id"),adds=u.searchParams.getAll("new");
+     if(adds.length===1&&adds[0]==="1"&&!ids.length&&config.value.releases.length<60)return html(200,"Новый релиз",editor(session,config,NEW_RECORD,true));
+     if(ids.length!==1||adds.length)return denied(400,"Укажите одну запись каталога.");
+     const r=config.value.releases.find(r=>r.id===ids[0]);return r?html(200,"Редактор релиза",editor(session,config,r,false)):denied(404,"Запись не найдена.");
+   }catch{return denied(503,"Не удалось открыть редактор. Попробуйте ещё раз.");}
+ }
+ if(request.method!=="POST"||!["/admin/preview","/admin/save","/admin/logout"].includes(p))return denied(405,"Метод или адрес не поддерживается.");
  if(request.headers.get("Origin")!==c.origin||request.headers.get("Sec-Fetch-Site")&&request.headers.get("Sec-Fetch-Site")!=="same-origin")return denied(403,"Некорректный источник запроса.");
  let f;try{f=await form(request);}catch{return denied(400,"Некорректная форма.");}
  if(!constant(f.get("csrf"),session.csrf))return denied(403,"Проверка CSRF не пройдена.");
  if(p==="/admin/logout")return redirect(c.origin+"/admin/",[cookie(SESSION,"",0),cookie(STATE,"",0)]);
+ if(p==="/admin/preview"){
+   try{
+     const expected=f.get("sha");if(!expected||!(/^[0-9a-f]{40}$/).test(expected))return denied(400,"Неверная версия каталога.");
+     const current=await readConfig(c);if(current.sha!==expected)return denied(409,"Каталог уже изменён. Откройте его заново; данные не были перезаписаны.");
+     const mode=f.get("mode");let next;
+     if(mode==="raw"){
+       const raw=f.get("catalog");if(!raw||raw.length>100000)return denied(400,"Пустой или слишком большой каталог.");next=validateSite(JSON.parse(raw),{repo:c.repo});
+     }else if(mode==="edit"||mode==="new"){
+       let r;
+       try{r=recordFromForm(f);const ix=current.value.releases.findIndex(x=>x.id===r.id),releases=[...current.value.releases];
+         if(mode==="edit"){if(ix<0)return denied(404,"Запись не найдена.");releases[ix]=r;}else{if(ix>=0)throw Error("Такой ID уже существует.");releases.unshift(r);}
+         next=validateSite({...current.value,releases},{repo:c.repo});
+       }catch{ // Preserve submitted safe text rather than forcing re-entry.
+         const fallback=r||{id:f.get("id")||"",platform:f.get("platform")||"android",edition:f.get("edition")||"",version:f.get("version")||"",build:f.get("build")||"",filename:f.get("filename")||"",bytes:f.get("bytes")||"",sha256:f.get("sha256")||"",url:f.get("url")||"",notes:(f.get("notes")||"").split(/\r?\n/).slice(0,8)};
+         return html(400,"Проверьте поля",editor(session,current,fallback,mode==="new","Проверьте ID, номер сборки, размер, SHA-256, имя файла, строки нововведений и точную ссылку Google Drive."));
+       }
+     }else return denied(400,"Неизвестный тип редактирования.");
+     if(next.primaryUrl!==c.origin+"/")return denied(400,"Основной адрес должен совпадать с защищённым сервером.");
+     const raw=JSON.stringify(next);if(encoder.encode(raw).length>100000)return denied(400,"Каталог слишком большой.");
+     if(next.releases.some(r=>r.url)&&!driveReady(env))return denied(400,"Хранилище релизов Google Drive ещё не настроено. Пока оставьте поле ссылки пустым.");
+     const diff=diffCatalog(current.value,next);
+     if(!diff.added&&!diff.changed&&!diff.removed&&!diff.addresses)return adminPage(c,session,current);
+     const token=await sign(c.secret,{kind:"confirm",uid:c.owner,csrf:session.csrf,sha:expected,digest:await digest(raw),iat:now,exp:Math.min(now+300,session.exp)});
+     return html(200,"Предпросмотр релизов",preview(session,current,next,token,diff));
+   }catch{return denied(400,"Не удалось проверить каталог. Убедитесь в корректности полей и доступности GitHub.");}
+ }
+
  try{
   const raw=f.get("catalog"),expected=f.get("sha");if(!raw||raw.length>100000||!expected||!(/^[0-9a-f]{40}$/).test(expected))return denied(400,"Неверный каталог или версия файла.");
-  const next=validateSite(JSON.parse(raw),{repo:c.repo});if(next.primaryUrl!==c.origin+"/")return denied(400,"Основной адрес должен совпадать с защищённым сервером.");
+  const next=validateSite(JSON.parse(raw),{repo:c.repo});
+  const confirmation=await verify(c.secret,f.get("confirm"),"confirm",now);
+  if(f.get("approved")!=="yes"||!confirmation||confirmation.uid!==c.owner||!constant(confirmation.csrf,session.csrf)||!constant(confirmation.sha,expected)||!constant(confirmation.digest,await digest(JSON.stringify(next))))return denied(403,"Сначала откройте предпросмотр и подтвердите именно эти изменения.");
+  if(next.primaryUrl!==c.origin+"/")return denied(400,"Основной адрес должен совпадать с защищённым сервером.");
   const current=await readConfig(c);if(current.sha!==expected)return denied(409,"Каталог уже изменён. Откройте заново; данные не были перезаписаны.");
-  await verifyPublicAssets(c,next);
-  const bytes=encoder.encode(JSON.stringify(next,null,2)+"\n");if(bytes.length>100000)return denied(400,"Каталог слишком большой.");
+  const verifiedNext=validateSite(await verifyDrivePublicAssets(env,next),{repo:c.repo});
+  const bytes=encoder.encode(JSON.stringify(verifiedNext,null,2)+"\n");if(bytes.length>100000)return denied(400,"Каталог слишком большой.");
   // Fixed repository, branch, path. GitHub enforces optimistic SHA update.
   let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
   await githubJson(repoApi(c),{method:"PUT",token:c.token,body:{message:"Update ALEKSURA release catalog",branch:"main",content:btoa(binary),sha:expected}});

@@ -65,6 +65,22 @@
       ]
     },
     {
+      "id": "windows-update-17",
+      "platform": "windows",
+      "edition": "Windows",
+      "version": "1.0.0 Update 17",
+      "build": "17",
+      "filename": "ALEKSURA_Windows_1.0.0_Update17.exe",
+      "bytes": 18492646,
+      "sha256": "21881c6ab88ef0076e41d3c48e30ef8c0fba207f9dbfd7b88cd9ca311c08a76b",
+      "url": "",
+      "notes": [
+        "Новая навигация и компактная медиатека с обложками и меню треков.",
+        "Полноэкранный плеер, расширенные настройки и обновлённый поиск музыки.",
+        "Улучшена работа с избранным, плейлистами и текстами песен."
+      ]
+    },
+    {
       "id": "windows-update-16",
       "platform": "windows",
       "edition": "Windows",

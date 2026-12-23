@@ -4,6 +4,23 @@
   "mirrorUrl": "https://aleksura.github.io/",
   "releases": [
     {
+      "id": "android-classic-9-3-5",
+      "platform": "android",
+      "edition": "Classic",
+      "version": "9.3.5",
+      "build": "210",
+      "filename": "ALEKSURA_9.3.5_210.apk",
+      "bytes": 34179788,
+      "sha256": "5190c95f8a33f8f23b1e6013230f177246f7c01c3a0000bddefacc3b19ed26ab",
+      "url": "https://drive.usercontent.google.com/download?id=1hohlEvX31I6YmFDXXC4hk9KBa_P09O-H&export=download",
+      "notes": [
+        "Link Party — первый режим совместного прослушивания локальной музыки на двух Android в одной сети Wi-Fi: QR-соединение, пауза, перемотка, общая и индивидуальная громкость.",
+        "ALEKSURA Link — доступ к выбранным фото, музыке и видео между Android и Windows по Wi-Fi.",
+        "Современные экраны студий, проектов, истории, загрузок и суфлёра; плавные переходы и исправленное обновление списка.",
+        "Link Party для Windows пока не выпущен; синхронность звука на реальных телефонах ещё необходимо проверить."
+      ]
+    },
+    {
       "id": "android-classic-9-3-3",
       "platform": "android",
       "edition": "Classic",
@@ -12,11 +29,28 @@
       "filename": "ALEKSURA_9.3.3_208.apk",
       "bytes": 34012051,
       "sha256": "8fd68df6e781e7ae4e896d503d267a1fa0a81bfd6fbf97d7dc0fa461e8f9b0a6",
-      "url": "https://drive.usercontent.google.com/download?id=1RiIh328pPmBXaJZIspuOYWHLbzRR0tXb&export=download",
+      "url": "",
       "notes": [
         "ALEKSURA Link: избранное и сохранённые тексты между Android и Windows.",
         "Выбор MIDI-движка и предпрослушивание его звучания.",
         "Цветные карточки студий, улучшенное восстановление медиатеки и проектов."
+      ]
+    },
+    {
+      "id": "windows-setup-1-1-1-update20",
+      "platform": "windows",
+      "edition": "Windows",
+      "version": "1.1.1 · Update20",
+      "build": "20",
+      "filename": "ALEKSURA_Windows_1.1.1_Premium_Setup_Update20_x64.exe",
+      "bytes": 153657341,
+      "sha256": "52a5ffcab4b64d3f74a8f1c22ad2628a77cfd9d88a82f5892f23014b2f6e797c",
+      "url": "https://drive.usercontent.google.com/download?id=1KcCweYuqmkBjcRKrz7b3Jx5ewchy1Ymo&export=download",
+      "notes": [
+        "Полный автономный Premium Setup для Windows x64 со всеми обновлениями до Update20. Предыдущий установщик не требуется.",
+        "Новые оформления PRO и Expressive, адаптивная навигация, обновлённая студия видео и медиатека.",
+        "ALEKSURA Link — двустороннее подключение к выбранным медиафайлам Android; также улучшены MIDI-студия, титры и фильтры.",
+        "Возможности Windows и Android различаются. Link Party пока доступен только в Classic для Android."
       ]
     },
     {
@@ -89,7 +123,7 @@
       "filename": "ALEKSURA_Windows_1.1.1_Setup_x64.exe",
       "bytes": 153418259,
       "sha256": "ebe4ddb5f3fb6a34c2e075139b223dc9085c8f911ac332e93eadff37a46f0b3f",
-      "url": "https://drive.usercontent.google.com/download?id=1XJRJd0vyZdNql89PyCGJEa7qLB6oKvIx&export=download",
+      "url": "",
       "notes": [
         "Полный автономный установщик Windows x64 со всеми обновлениями до Update 18.",
         "Новый мастер установки с векторной анимацией и индикатором прогресса.",

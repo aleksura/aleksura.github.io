@@ -81,6 +81,22 @@
       ]
     },
     {
+      "id": "windows-update-18",
+      "platform": "windows",
+      "edition": "Windows",
+      "version": "1.0.0 Update 18",
+      "build": "18",
+      "filename": "ALEKSURA_Windows_1.0.0_Update18.exe",
+      "bytes": 18504081,
+      "sha256": "6c2d7072910195e1249430630fcab9c922ace7dfba660155077071911323f3c1",
+      "url": "",
+      "notes": [
+        "30 новых анимаций титров и текста.",
+        "Выбор композиции для караоке прямо из плеера.",
+        "Улучшены очередь воспроизведения и настройки плеера."
+      ]
+    },
+    {
       "id": "windows-update-17",
       "platform": "windows",
       "edition": "Windows",

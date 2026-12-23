@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" role="img" aria-labelledby="title"><title id="title">Иллюстрация интерфейсов ALEKSURA на компьютере и смартфоне</title>
+<defs><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#142537"/><stop offset="1" stop-color="#091521"/></linearGradient><linearGradient id="art" x2="1" y2="1"><stop stop-color="#2d6a76"/><stop offset=".55" stop-color="#18465b"/><stop offset="1" stop-color="#18304c"/></linearGradient></defs>
+<rect x="8" y="64" width="478" height="324" rx="20" fill="#182a38" stroke="#476273" stroke-width="2"/>
+<rect x="18" y="76" width="458" height="300" rx="12" fill="url(#screen)"/>
+<g font-family="Arial,sans-serif" fill="#e5f4fa"><text x="33" y="103" font-size="15" font-weight="700">ALEKSURA</text><text x="34" y="119" font-size="9" fill="#a4b8c9">Медиатека</text></g>
+<g fill="#1b3140" stroke="#38596a"><rect x="33" y="135" width="191" height="38" rx="11"/><rect x="233" y="135" width="191" height="38" rx="11"/><rect x="33" y="181" width="191" height="38" rx="11"/><rect x="233" y="181" width="191" height="38" rx="11"/></g>
+<g font-family="Arial,sans-serif" font-size="12" fill="#e5f4fa" font-weight="600"><text x="64" y="158">Караоке</text><text x="264" y="158">Видео</text><text x="64" y="204">Фото</text><text x="264" y="204">MIDI</text></g>
+<g fill="none" stroke="#76dfca" stroke-width="2" stroke-linecap="round"><rect x="43" y="143" width="8" height="13" rx="4"/><path d="M39 152q0 10 8 10t8-10m-8 10v5"/><rect x="242" y="145" width="14" height="14" rx="3"/><path d="M246 149l6 3-6 3z"/><rect x="40" y="193" width="16" height="12" rx="3"/><circle cx="48" cy="199" r="3"/><rect x="241" y="191" width="17" height="13" rx="2"/><path d="M247 191v13m6-13v13"/></g>
+<rect x="34" y="232" width="390" height="26" rx="13" fill="none" stroke="#3f586b"/><text x="49" y="249" fill="#a9c0d1" font-family="Arial" font-size="11">Поиск музыки</text><text x="375" y="249" fill="#76dfca" font-family="Arial" font-size="10">Онлайн</text>
+<g fill="#1d3342"><rect x="34" y="267" width="265" height="29" rx="7"/><rect x="34" y="299" width="265" height="29" rx="7"/><rect x="34" y="331" width="265" height="29" rx="7"/><rect x="307" y="267" width="117" height="93" rx="11" fill="url(#art)"/></g>
+<g fill="#76dfca" font-family="Arial" font-size="14"><text x="43" y="285">♪</text><text x="43" y="317">♪</text><text x="43" y="349">♪</text></g><g font-family="Arial" font-size="11" fill="#ddedf4"><text x="64" y="285">Новая мелодия</text><text x="64" y="317">Вечерний ритм</text><text x="64" y="349">Музыкальная идея</text></g>
+<circle cx="365" cy="315" r="32" fill="none" stroke="#6bb9b9" stroke-opacity=".55"/><circle cx="365" cy="315" r="23" fill="none" stroke="#6bb9b9" stroke-opacity=".6"/><circle cx="365" cy="315" r="13" fill="#86e5d2"/>
+<path d="M142 389h210l25 22H117z" fill="#344d5e"/><rect x="101" y="408" width="294" height="8" rx="4" fill="#3d596a"/>
+<rect x="391" y="12" width="191" height="452" rx="30" fill="#253a49" stroke="#647d89" stroke-width="2"/><rect x="398" y="20" width="177" height="436" rx="25" fill="#142737"/>
+<rect x="453" y="27" width="67" height="8" rx="4" fill="#07131e"/>
+<g font-family="Arial" fill="#e9f6fa"><text x="411" y="59" font-size="14" font-weight="700">ALEKSURA</text><text x="411" y="73" font-size="9" fill="#b1c8d5">Медиатека</text></g>
+<g fill="#243d4a" stroke="#426272"><rect x="410" y="87" width="77" height="39" rx="9"/><rect x="493" y="87" width="70" height="39" rx="9"/><rect x="410" y="132" width="77" height="39" rx="9"/><rect x="493" y="132" width="70" height="39" rx="9"/></g>
+<g font-family="Arial" font-size="9" fill="#ecf7f9"><text x="421" y="110">Караоке</text><text x="513" y="110">Видео</text><text x="432" y="155">Фото</text><text x="514" y="155">MIDI</text></g>
+<rect x="410" y="183" width="153" height="33" rx="16" stroke="#72929a" fill="none"/><text x="423" y="203" font-family="Arial" font-size="10" fill="#b6ced7">Поиск музыки</text>
+<text x="411" y="236" font-family="Arial" font-size="10" fill="#a9c5d4">Моя медиатека</text>
+<g fill="#263e4c"><rect x="412" y="248" width="30" height="30" rx="8"/><rect x="412" y="290" width="30" height="30" rx="8"/><rect x="412" y="332" width="30" height="30" rx="8"/></g>
+<g font-family="Arial" fill="#75dfce" font-size="16"><text x="422" y="269">♪</text><text x="422" y="311">♪</text><text x="422" y="353">♪</text></g>
+<g font-family="Arial" fill="#e4f3f7" font-size="10"><text x="452" y="261">Новая мелодия</text><text x="452" y="303">Вечерний ритм</text><text x="452" y="345">Музыкальная идея</text></g>
+<rect x="410" y="373" width="153" height="30" rx="15" fill="#325263"/><circle cx="546" cy="388" r="11" fill="#79e0cd"/><path d="M543 383l8 5-8 5z" fill="#18303a"/>
+<rect x="410" y="410" width="153" height="31" rx="15" fill="#263e4a"/><rect x="412" y="412" width="36" height="27" rx="13" fill="#78d9c8"/>
+<g font-family="Arial" font-size="7" fill="#b3cdd5"><text x="415" y="428" fill="#1b3540">Музыка</text><text x="451" y="428">Галерея</text><text x="488" y="428">Любимое</text><text x="534" y="428">Поиск</text></g>
+</svg>

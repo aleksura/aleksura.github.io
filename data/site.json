@@ -1,0 +1,82 @@
+{
+  "ownerRepo": "aleksura/aleksura.github.io",
+  "primaryUrl": "",
+  "mirrorUrl": "",
+  "releases": [
+    {
+      "id": "android-classic-9-3-3",
+      "platform": "android",
+      "edition": "Classic",
+      "version": "9.3.3",
+      "build": "208",
+      "filename": "ALEKSURA_9.3.3_208.apk",
+      "bytes": 34012051,
+      "sha256": "8fd68df6e781e7ae4e896d503d267a1fa0a81bfd6fbf97d7dc0fa461e8f9b0a6",
+      "url": "",
+      "notes": [
+        "Новая проверенная сборка com.aleksura.studio для локальной синхронизации метаданных по LAN с Windows.",
+        "Подпись v2/v3 совпадает с Classic 9.3.2. Запуск и совместная работа на физических устройствах ещё не проверены."
+      ]
+    },
+    {
+      "id": "android-ja-1-0-15",
+      "platform": "android",
+      "edition": "JA · экспериментальная",
+      "version": "1.0.15",
+      "build": "116",
+      "filename": "ALEKSURA_JA_1.0.15_116.apk",
+      "bytes": 20172496,
+      "sha256": "3144548913b47a215a47af253919cea371c33088f583699e9296fe6eb340e2ef",
+      "url": "",
+      "notes": [
+        "30 оригинальных пресетов эквалайзера и 100 режимов визуализатора, расширенные настройки плеера и оформления.",
+        "Экспериментальная редакция; физические устройства ещё не проверены."
+      ]
+    },
+    {
+      "id": "android-ja-1-0-14",
+      "platform": "android",
+      "edition": "JA · экспериментальная",
+      "version": "1.0.14",
+      "build": "115",
+      "filename": "ALEKSURA_JA_1.0.14_115.apk",
+      "bytes": 20139728,
+      "sha256": "9e395b63650b7047c4ee03f63a9f7a32efb85f79f3265e76b70aaf79bee1d5e5",
+      "url": "",
+      "notes": [
+        "Экспериментальная самостоятельная редакция ALEKSURA для Android на Java.",
+        "APK прошёл проверку подписи. Работа на конкретных устройствах требует проверки."
+      ]
+    },
+    {
+      "id": "android-classic-9-3-2",
+      "platform": "android",
+      "edition": "Classic",
+      "version": "9.3.2",
+      "build": "207",
+      "filename": "ALEKSURA_9.3.2_207.apk",
+      "bytes": 33893110,
+      "sha256": "5e734efdce81eab0376b3db44e73b5cac739c43288746a84c015a60ff7a1278f",
+      "url": "",
+      "notes": [
+        "MIDI-студия: вертикальный и горизонтальный режимы, библиотека из 62 пресетов.",
+        "Выбор карточек студий, встроенный MIDI-фильтр, обновлённые галерея, избранное и суфлёр."
+      ]
+    },
+    {
+      "id": "windows-update-16",
+      "platform": "windows",
+      "edition": "Windows",
+      "version": "1.0.0 Update 16",
+      "build": "16",
+      "filename": "ALEKSURA_Windows_1.0.0_Update16.exe",
+      "bytes": 18266608,
+      "sha256": "a8e3b11ab00c3756ecdef6417fea6d4318bfb10aebed3d7e7052ef1db632e7aa",
+      "url": "",
+      "notes": [
+        "Обновление существующей настольной установки, не самостоятельный установщик.",
+        "Локальная синхронизация метаданных с Android; проверка на физических устройствах ещё требуется."
+      ]
+    }
+  ]
+}
